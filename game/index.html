@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nara and the Lamp of Low Tide — a point and click game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Nara and the Lamp of Low Tide: a point and click adventure on a small lighthouse island at dusk"></canvas>
+  <div id="objective" aria-live="polite"></div>
+  <button id="mute" type="button" title="Sound on or off (M)">♪</button>
+  <div id="hover-label" hidden></div>
+  <div id="dialogue" hidden>
+    <div id="speaker"></div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-hint">click or press Enter to continue ▸</div>
+  </div>
+  <div id="inventory" aria-label="Inventory">
+    <div id="inventory-title">Satchel</div>
+    <div id="inventory-slots"></div>
+    <div id="inventory-hint">click an object, then click where to use it</div>
+  </div>
+  <div id="title-card">
+    <div class="title-kicker">a point &amp; click adventure</div>
+    <h1>Nara and the Lamp<br>of Low Tide</h1>
+    <p class="title-story">Dusk on Pulau Sari. The lighthouse lamp has gone out, the fishing
+    boats come home at dawn, and old Pak Darma has lost his spectacles.
+    Nara, the keeper's apprentice, has one night to put the light back.</p>
+    <button id="begin" type="button">Begin the night</button>
+    <p class="title-how">Click to walk &amp; talk · Tab cycles what you can touch · 1–4 picks an object · M mutes</p>
+  </div>
+  <div id="ending-card" hidden>
+    <div class="title-kicker">dawn breaks over Pulau Sari</div>
+    <h1>The light is home.</h1>
+    <p id="ending-text"></p>
+    <p id="ending-stats"></p>
+    <button id="again" type="button">Play again</button>
+  </div>
+  <div id="toast" hidden></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="selftest-result" hidden></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

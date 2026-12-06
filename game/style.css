@@ -1,0 +1,83 @@
+/* Nara and the Lamp of Low Tide — painted storybook UI over the canvas scene. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #141a2e; }
+body { font-family: Georgia, 'Times New Roman', serif; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#game { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); touch-action: none; cursor: default; box-shadow: 0 0 60px rgba(0,0,0,.55); }
+
+#objective {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  max-width: 70%; padding: 7px 16px; border-radius: 999px;
+  background: rgba(20, 26, 46, .72); color: #ffe9b8; font-size: 15px; font-style: italic;
+  letter-spacing: .02em; border: 1px solid rgba(255, 233, 184, .35); pointer-events: none;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#mute {
+  position: absolute; top: 12px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(20, 26, 46, .72); color: #ffe9b8; border: 1px solid rgba(255, 233, 184, .4);
+  font-size: 19px; cursor: pointer; line-height: 1;
+}
+#mute.off { opacity: .45; text-decoration: line-through; }
+
+#hover-label {
+  position: absolute; pointer-events: none; padding: 5px 11px; border-radius: 999px;
+  background: rgba(20, 26, 46, .88); color: #fff3d6; font-size: 14px; font-style: italic;
+  border: 1px solid rgba(255, 233, 184, .5); transform: translate(-50%, -170%); white-space: nowrap;
+}
+
+#dialogue {
+  position: absolute; left: 20px; bottom: 92px;
+  width: min(600px, 62%); background: linear-gradient(180deg, rgba(28, 22, 44, .94), rgba(20, 26, 46, .94));
+  border: 1px solid rgba(255, 233, 184, .45); border-radius: 14px; padding: 14px 20px 10px;
+  color: #fdf6e3; box-shadow: 0 10px 34px rgba(0,0,0,.5); cursor: pointer;
+}
+#speaker { color: #ffcf6e; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 5px; }
+#dialogue-text { font-size: 19px; line-height: 1.45; min-height: 52px; }
+#dialogue-hint { text-align: right; color: #b9a97e; font-size: 12px; font-style: italic; margin-top: 2px; }
+
+#inventory {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 12px;
+  background: rgba(20, 26, 46, .78); border: 1px solid rgba(255, 233, 184, .35);
+}
+#inventory-title { color: #ffcf6e; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+#inventory-slots { display: flex; gap: 8px; min-width: 210px; }
+.slot {
+  width: 52px; height: 52px; border-radius: 9px; border: 1px dashed rgba(255, 233, 184, .35);
+  background: rgba(255, 255, 255, .05); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+}
+.slot.filled { border-style: solid; border-color: rgba(255, 207, 110, .7); background: rgba(255, 207, 110, .12); }
+.slot.selected { outline: 2px solid #ffcf6e; outline-offset: 2px; background: rgba(255, 207, 110, .28); }
+.slot svg { width: 40px; height: 40px; }
+.slot .key { position: absolute; right: 3px; bottom: 1px; color: #ffcf6e; font-size: 11px; font-family: sans-serif; }
+#inventory-hint { color: #b9a97e; font-size: 12px; font-style: italic; max-width: 150px; line-height: 1.3; }
+
+#title-card[hidden], #ending-card[hidden], #dialogue[hidden], #toast[hidden], #hover-label[hidden] { display: none; }
+#title-card, #ending-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; background: radial-gradient(ellipse at 50% 42%, rgba(20, 26, 46, .18), rgba(10, 12, 26, .78));
+  color: #fdf6e3; padding: 24px;
+}
+.title-kicker { color: #ffcf6e; letter-spacing: .28em; text-transform: uppercase; font-size: 14px; margin-bottom: 14px; }
+#title-card h1, #ending-card h1 {
+  margin: 0 0 16px; font-size: 52px; line-height: 1.08; font-weight: normal;
+  text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 42px rgba(255, 190, 90, .35);
+}
+.title-story, #ending-text { max-width: 560px; font-size: 19px; line-height: 1.55; font-style: italic; margin: 0 0 22px; }
+#ending-stats { color: #ffcf6e; font-size: 15px; margin: 0 0 22px; }
+#begin, #again {
+  font-family: Georgia, serif; font-size: 20px; padding: 12px 34px; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #ffcf6e, #e89b3c); color: #2a1a08; border: 1px solid #ffe9b8;
+  box-shadow: 0 6px 24px rgba(232, 155, 60, .45);
+}
+#begin:hover, #again:hover { filter: brightness(1.08); }
+.title-how { margin-top: 20px; color: #cbbd97; font-size: 13px; font-style: italic; }
+
+#toast {
+  position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%);
+  padding: 8px 18px; border-radius: 999px; background: rgba(20, 26, 46, .9); color: #ffe9b8;
+  border: 1px solid rgba(255, 233, 184, .4); font-size: 15px; font-style: italic; pointer-events: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#selftest-result { position: absolute; left: 0; top: 0; color: transparent; font-size: 1px; }
